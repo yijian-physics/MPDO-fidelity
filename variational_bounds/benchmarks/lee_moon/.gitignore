@@ -1,3 +1,5 @@
-/data/
+/data/*
+!/data/hi_128_0.npz
+!/data/hi_128_1.npz
 /logs/
 /runs/

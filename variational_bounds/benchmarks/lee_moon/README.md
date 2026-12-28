@@ -25,7 +25,7 @@ cd variational_bounds/benchmarks/lee_moon
 python3 -m pip install -r requirements.txt
 python3 prep.py
 python3 verify.py
-python3 run.py 10 24
+python3 run.py 10 24 128
 ```
 
 [prep.py](prep.py) diagonalizes the even sector for 4, 6, 8 and 10 sites and writes the MPS and reference singular values under `data/`. [verify.py](verify.py) checks the matrix construction, Zolotarev coefficients, one-site linear system, full-rank resolvents and projected trace norm against dense calculations. The 24-site pair comes from the existing [Z_24 case](../../src/mpdo_bounds/data/Z_24.npz). To run only 10 sites, use `python3 run.py 10`. The driver prepares the small inputs automatically.
@@ -43,11 +43,18 @@ This mode recomputes the first 58, 84 and 68 LM updates for 10, 24 and 128 sites
 
 ### 128 sites
 
-The two 128-site input files are external to this checkout. To reproduce the reported pair, set `ISING_128_DIR` to the directory containing `hi_128_0.npz` and `hi_128_1.npz`. In the original reproduction package this is `Ising_Z/data/`. Without those files, the 10- and 24-site runs and all dense checks remain available.
+The original 128-site inputs are included in the repository. [hi_128_0.npz](data/hi_128_0.npz) contains the lowest even-parity state and [hi_128_1.npz](data/hi_128_1.npz) contains the next even-parity state. The loader reads both directly from `data/`. Leave `ISING_128_DIR` unset to use the included pair.
+
+To check the files against the [original checksums](SHA256SUMS) and run just this size, use the following commands from this directory after installing the dependencies.
 
 ```sh
-export ISING_128_DIR=/path/to/Ising_Z/data
+sha256sum -c SHA256SUMS
 python3 run.py 128
+```
+
+For the published Lee–Moon estimate, replay the 68 accepted updates. The expected result is approximately `0.023246885`. The timed command above can stop at a different update.
+
+```sh
 python3 paired.py 128 --replay | tail -1
 ```
 
