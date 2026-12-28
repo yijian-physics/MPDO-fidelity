@@ -63,6 +63,8 @@ The subscript $F$ denotes the Frobenius norm. The [contraction routines](src/mpd
 
 ## Verification and extensions
 
+The [matched CPU comparison](benchmarks/lee_moon/) reports Ising Z results at 10, 24 and 128 sites, with an independent implementation of the Lee–Moon trace-norm algorithm.
+
 ```sh
 python -m unittest discover -s tests -v
 python -m unittest discover -s improvements -v

@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,graphicx,booktabs}
+\geometry{left=0.80in,right=0.80in,top=0.62in,bottom=0.71in}
+\pagestyle{empty}
+\pdfinfo{/Title (Ising Z dephasing: root fidelity at matched CPU budgets) /Subject (Liu-Zou bounds and an independent implementation of Lee-Moon)}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006C62}
+\definecolor{grayish}{HTML}{435E71}
+\definecolor{rust}{HTML}{A43C14}
+\newcommand{\hd}[2]{\noindent{\sffamily\bfseries\small\color{sea}MPDO FIDELITY\quad / \quad#1\hfill BENCHMARK \quad\thepage\ of 3}\par\vspace{1pt}{\color{sea}\hrule height .75pt}\vspace{9pt}{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{sea}\large #1\par}\vspace{-1pt}}
+\newcommand{\tail}[1]{\par\vfill{\color{grayish}\hrule height .4pt}\vspace{4pt}{\color{grayish}\footnotesize #1\par}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sml}[1]{{\small\color{grayish}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\color{ink}
+\hd{CRITICAL ISING RING}{Root fidelity at matched CPU budgets}
+For $N=128$ and independent $Z$ errors of probability $p=0.15$, the Liu--Zou (LZ) solver gives
+$\boldsymbol{[0.16458,0.35241]}$. Our independent Lee--Moon (LM) implementation reaches $0.023247$ within the same CPU allowance. The estimate is unconverged and falls below the lower bound by at least $0.14133$ on the shared input.
+
+\centerline{\includegraphics[width=0.992\linewidth]{results_figure.pdf}}
+\vspace{-4pt}
+{\small\color{grayish}For purifications $\rho=BB^\dagger$ and $\sigma=YY^\dagger$, all three comparisons use $F=\norm{B^\dagger Y}_1$ for the same normalized input pair at each size. The axis shows unsquared fidelity. The green endpoints are deterministic variational bounds in exact arithmetic. The orange points are incomplete estimates.}
+
+\subt{Time, bounds and absolute error}
+\begin{center}\vspace{-6pt}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{CPU seconds}& LZ bounds & LM estimate & Poles above tolerance\\
+$N$ & LZ & LM & $[L,U]$ & $\widehat F$ & at last saved update\\
+\midrule
+10 & 33.2 & 31.6 & $ [0.60653,0.61238] $ & 0.596262 & 17/18\\
+24 & 171.0 & 166.1 & $ [0.44828,0.48034] $ & 0.399450 & 24/26\\
+128 & 152.6 & 146.9 & $ [0.16458,0.35241] $ & 0.023247 & 29/30\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+For a direct comparison, use absolute error and take the midpoint of the LZ interval. At $N=10$, exact diagonalization gives $F=0.60975360$. The midpoint misses by $0.000298$ and the LM estimate misses by $0.013491$. At larger sizes, the interval alone suffices to order the errors.
+\[
+ \left|F-\frac{L+U}{2}\right|\leq\frac{U-L}{2},
+ \qquad |F-\widehat F|\geq\max(0,L-\widehat F,\widehat F-U).
+\]
+\begin{center}\vspace{-7pt}
+\small
+\begin{tabular*}{0.98\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$N$ & LZ midpoint & Maximum midpoint error & Minimum LM error\\
+\midrule
+24 & 0.464311 & 0.01603 & 0.04883\\
+128 & 0.258497 & 0.09392 & 0.14133\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+\subt{What this comparison establishes}
+For the three reported pairs, the LZ midpoint is closer to $F$ throughout each allowed interval. The gap depends on the implementation, input compression and optimization schedule. A converged LM result for this 128-site chain remains unknown.
+
+\tail{Independent implementation of Lee and Moon, arXiv:2606.11882v1, compared with the public variational solver in yijian-physics/MPDO-fidelity. Model from Liu and Zou, arXiv:2601.13333v1, Fig.~3. The bounds refer to the stored states and assume exact arithmetic.}
+\newpage
+\hd{ERROR ANALYSIS}{Where the estimate loses accuracy}
+\subt{The rational function is accurate on the ten-site spectrum}
+For a real symmetric cross matrix $M=B^\dagger Y$, write $s=\norm{M}_F$, $A=M/s$ and let $-c_j$ and $a_j$ be the poles and weights in the partial fractions of the Zolotarev approximant in $x^2$, with $c_j,a_j>0$. With normalization $\mathcal M$, the LM target is
+\[
+ f=s\,\mathcal M\left[1+\sum_{j=1}^r a_j T_j\right],\qquad
+ T_j=\max_X\left(2\tr(A^TX)-\norm{AX}_F^2-c_j\norm{X}_F^2\right).
+\]
+The first term is one because $\norm{A}_F=1$. Each exact maximum equals
+$\sum_i \sigma_i(A)^2/(\sigma_i(A)^2+c_j)$. The finite-rank, finite-sweep value of each objective can only underestimate that maximum in exact arithmetic. The rational approximation itself can err in either direction.
+\begin{center}\vspace{-7pt}
+\small
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+$N=10$ with untruncated $M$ & Root scale & Difference from preceding row\\
+\midrule
+Exact trace norm & 0.60975360 & ---\\
+Rational target on all singular values & 0.60973632 & $-0.00001728$\\
+LM at the matched CPU limit & 0.59626233 & $-0.01347399$\\
+\bottomrule
+\end{tabular*}\vspace{-5pt}
+\end{center}
+
+\subt{A lower bound on the 128-site rational target}
+The compressed operator used by LM has bond cap $D=12$ and $s=4.906614\times10^{-5}$. To isolate the linear solves, keep this very same matrix, normalization, cutoff $\ell=10^{-12}$ and degree parameter $r=30$. Let $P_m$ retain environment strings with at most $m$ excitations in a rotated product basis. Its rank is $R_m=\sum_{j=0}^m\binom{128}{j}$. If $Q_m$ is a variational lower bound on $\norm{P_m M}_1$, then
+\[
+ \boxed{\quad f\ \geq\ (1-\epsilon)\left(Q_m-\ell s R_m\right).\quad}
+\]
+Indeed, $\norm{P_m M}_1$ is at most the sum of the largest $R_m$ singular values of $M$. Those below $\ell s$ contribute at most $\ell s R_m$ to this sum. Here $\epsilon$ bounds the sign approximation error on $[\ell,1]$. The approximation to $|x|$ is at least $(1-\epsilon)|x|$ there and nonnegative below $\ell$.
+
+We reuse the circuit prefix from the timed LZ schedule. After applying $P_m$ to the first leg, we conjugate by the circuit and trace out the emitted qubits. Trace-norm contractivity makes the final trace norm $Q_m$ a lower bound on $\norm{P_m M}_1$. The implementation tracks the excitation count in the contraction. The local retained vacuum is $\cos\beta\,|0\rangle+\sin\beta\,|1\rangle$, $\beta=0.288006$ radians.
+
+At $m=10$, $R_m=247\,438\,783\,855\,633$, $Q_m=0.0800080$ and $\epsilon=0.00012495$. Thus
+\[
+ \boldsymbol{f\geq0.06785},\qquad
+ \norm{M}_1\geq 0.15392\quad\text{(unprojected prefix on the same compressed matrix)}.
+\]
+Even if the compressed matrix and rational function are held fixed, the timed LM value falls short of the rational target by at least $0.04460$. The separate contributions of spectral cutoff and cross-MPO compression remain unknown.
+
+\subt{What limits the calculation}
+An accurate local solve does not imply convergence of a pole. At $N=128$, 29 of 30 retained solutions were still changing above tolerance. With the same $D=12$ and $\chi$ raised from 6 to 12 to 16, a separate run reached $0.03426$ in 598 CPU seconds. Only one pole passed the stopping test.
+\tail{This diagnostic uses the same compressed matrix as the timed run. It is computed after benchmarking and does not enter either solver. No inequality here transfers a Frobenius-norm truncation tolerance into a trace-norm guarantee.}
+\newpage
+\hd{PROTOCOL AND CONTROLS}{What was charged to each solver}
+\subt{Common inputs and timing}
+The input states are the two lowest even-parity states of the periodic chain
+$H=-\sum_i(X_iX_{i+1}+Z_i)$. The $Z$-flip probability is $0.15$ ($q=0.30$ in the original paper). The $N=10$ input comes from exact diagonalization. The archived inputs have MPS bond caps $48,48$ at $N=24$ and $64,128$ at $N=128$. Including the supplied state-error allowances widens the 128-site LZ interval to $[0.16329,0.35364]$.
+
+Each pair ran sequentially on the same pinned logical CPU of an AMD EPYC 9V74 with one BLAS thread and a 4 GiB address-space cap per process. Other tests ran on different logical CPUs. The CPU timer starts after loading and validating the shared inputs. It includes MPO construction, coefficient generation, training, rescoring and diagnostics inside the solvers. LZ runs a fixed schedule first. LM retains the last completed update inside that measured CPU budget. The first over-budget update is discarded. Peak resident memory at 128 sites was 335 and 286 MiB for LZ and LM, respectively.
+
+\subt{Algorithm choices}
+\textbf{LZ.} We use the public tied circuit and independent-factor solver from a cold start. At 128 sites the circuit has memory widths 3, 4 and 5, with 12, 8 and 5 training sweeps. The upper solver takes six passes at each of $(D_A,D_C)=(8,10)$ and $(16,14)$. Both endpoints are rescored on the original inputs. The point estimate is the midpoint, chosen for worst-case absolute error.
+
+\textbf{LM.} The cross MPO is real symmetric. At 128 sites its product bond reaches 8192. We compress it to $D=12$ during construction and refine it with two projection passes. We scale by its Frobenius norm, an upper bound on the spectral radius. A one-site sweep solves the two right-hand sides of the local positive-definite system by Cholesky factorization. We warm-start across shifts and grow the variational bond at each pole. Later sweeps prioritize the largest previous contributions. The stopping test is a relative objective change below $10^{-6}$, subject to sweep and time limits. The assigned cap can differ between poles.
+\begin{center}\vspace{-5pt}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$N$ & Cross cap $D$ & $\ell$ & $r$ & Final solution caps $\chi$ & Largest rescore drift\\
+\midrule
+10 & 32 & $10^{-7}$ & 18 & 16--20 & $9.5\times10^{-13}$\\
+24 & 16 & $10^{-10}$ & 26 & 16--20 & $1.7\times10^{-10}$\\
+128 & 12 & $10^{-12}$ & 30 & 10--14 & $1.6\times10^{-7}$\\
+\bottomrule
+\end{tabular*}\vspace{-4pt}
+\end{center}
+\subt{Checks beyond the timed runs}
+With $\ell=10^{-18}$, $r=34$, $D=10$ and $\chi$ raised from 4 to 12, LM reached 0.03205 in 296.5 CPU seconds at $N=128$. The projected bound on that rational target exceeds 0.13. In a separate 128-site control, both inputs were first rounded to bond four. Keeping all 16 cross channels gave an LM estimate of 0.03091 at $\chi=10$, below the LZ interval $[0.16188,0.28126]$ for this different input pair.
+
+A separate, longer LZ run on the original 128-site inputs gave $[0.18106,0.29652]$ in 737.5 CPU seconds. Its budget differs from the longer LM run. Only the paired runs on page 1 match CPU budgets.
+
+For even $N$ from 4 through 10, we checked the cross spectrum against dense calculations. We also checked the local equations, full-rank resolvents, rational extrema and projected trace norms. To separate timing variability from solver accuracy, the code can replay the accepted LM updates (58, 84 and 68 for $N=10,24,128$).
+\tail{Source and run instructions are in \texttt{variational\_bounds/benchmarks/lee\_moon/} in the MPDO-fidelity repository. Contractions use floating point without rigorous roundoff enclosures. Each size has one timed pair. Changes in CPU contention can move the last completed update.}
+\end{document}

@@ -2,6 +2,8 @@
 
 The [archived table](MPDO_fidelity_benchmarks.csv) gives unsquared fidelity bounds with the original Ising input error allowances. It is the source of Table 1 on page 9 of the [algorithm note](../docs/MPDO_fidelity_simplified.pdf). The [case loader](../src/mpdo_bounds/common.py) reads the included input tensors. The solver never uses reference endpoints during training.
 
+For the separate Ising Z comparison at matched CPU budgets, see the [Lee–Moon benchmark](lee_moon/) and its [report](lee_moon/Ising_Z_benchmark.pdf).
+
 ## Commands
 
 From `variational_bounds/` with the package installed, inspect the archived comparisons or train a case.

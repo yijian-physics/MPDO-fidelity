@@ -16,6 +16,8 @@ Uhlmann fidelity of real qubit MPS under dephasing. It includes the
 [optional XXZ improvements](variational_bounds/improvements/).
 The original Julia and sequential-circuit workflows are unchanged.
 
+The [Ising Z benchmark](variational_bounds/benchmarks/lee_moon/) compares these bounds with an independent Lee–Moon implementation at matched CPU budgets for 10, 24 and 128 sites. It includes a [three-page report](variational_bounds/benchmarks/lee_moon/Ising_Z_benchmark.pdf) and scripts for both solvers.
+
 ## Renyi-2 correlator of the decohered XXZ chain (resubmit/[Guo].pdf, Fig. 3)
 
     julia xxz_init_data.jl 0.2 renyi2       # scan -> save_results/xxz/renyi2_p0.2.json
