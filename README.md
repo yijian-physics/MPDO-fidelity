@@ -7,6 +7,15 @@ Pipeline: Ising_init_data.jl   →   multilayer_optimizarion.py   →   read_res
 Collaborators: Yuhan Liu and Yijian Zou
 
 
+## Variational lower and upper bounds
+
+The [Python package](variational_bounds/) computes intervals for the unsquared
+Uhlmann fidelity of real qubit MPS under dephasing. It includes the
+[algorithm and tensor network diagrams](variational_bounds/docs/MPDO_fidelity_simplified.pdf),
+[Ising and XXZ examples](variational_bounds/benchmarks/), and
+[optional XXZ improvements](variational_bounds/improvements/).
+The original Julia and sequential-circuit workflows are unchanged.
+
 ## Renyi-2 correlator of the decohered XXZ chain (resubmit/[Guo].pdf, Fig. 3)
 
     julia xxz_init_data.jl 0.2 renyi2       # scan -> save_results/xxz/renyi2_p0.2.json

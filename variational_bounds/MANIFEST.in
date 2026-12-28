@@ -1,0 +1,5 @@
+include README.md
+recursive-include docs *.tex *.pdf
+recursive-include benchmarks *.md *.csv *.py
+recursive-include improvements *.md *.py *.npz
+recursive-include tests *.py

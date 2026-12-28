@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpdo-bounds"
+version = "0.1.0"
+description = "Sequential-circuit lower bounds and MPO upper bounds on root fidelity"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.urls]
+Repository = "https://github.com/yijian-physics/MPDO-fidelity"
+Documentation = "https://github.com/yijian-physics/MPDO-fidelity/tree/main/variational_bounds"
+
+[project.scripts]
+mpdo-bounds = "mpdo_bounds.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"mpdo_bounds.data" = ["*.npz"]

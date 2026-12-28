@@ -1,0 +1,466 @@
+% Self-contained LaTeX source. Build twice with pdflatex, or once with Tectonic.
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=16mm,bottom=16mm,left=19mm,right=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt}
+\linespread{1.075}
+\raggedbottom
+\definecolor{ink}{HTML}{142E43}
+\definecolor{slate}{HTML}{415C6D}
+\definecolor{sea}{HTML}{00685F}
+\definecolor{ocean}{HTML}{185584}
+\definecolor{violet}{HTML}{643B88}
+\definecolor{rust}{HTML}{A14114}
+\definecolor{rulec}{HTML}{BCD0DA}
+\definecolor{ice}{HTML}{EDF5FA}
+\definecolor{mint}{HTML}{E4F5EF}
+\definecolor{lilac}{HTML}{F3ECFA}
+\definecolor{sand}{HTML}{FFF2E4}
+\definecolor{wash}{HTML}{F1F5F7}
+\newcommand{\sectiontop}[3]{\color{ink}{\sffamily\small\bfseries\color{sea}TENSOR NETWORKS\quad /\quad MPDO FIDELITY\hfill #1\quad /\quad #2\par}\vspace{-6pt}{\color{rulec}\rule{\linewidth}{0.8pt}}\par\vspace{0pt}{\sffamily\bfseries\fontsize{20}{24}\selectfont #3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\captiontn}[2]{{\small\sffamily\color{slate}\textbf{\color{ocean}#1}\enspace #2\par}}
+\newcommand{\foot}[1]{\par\vfill{\color{rulec}\rule{\linewidth}{.65pt}}\par\vspace{-3pt}{\sffamily\small\color{slate}#1\par}}
+\newcommand{\boxx}[2][mint]{\par\vspace{1pt}\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-16pt\relax}{\color{ink}#2}}\par\endgroup}
+\newcommand{\Frob}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\tn}[1]{\lVert #1\rVert_1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\vecz}{\operatorname{vec}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\id}{\mathbb I}
+\newcommand{\up}{U_{\rm prod}}
+\newcommand{\xbar}[1]{\overline{#1}}
+\newcommand{\sitet}[2]{#1^{[#2]}}
+\newcommand{\fullfig}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par}
+\tikzset{every picture/.style={line width=.85pt,draw=ink,font=\small,>=stealth},
+blk/.style={rectangle,rounded corners=2.5pt,minimum width=1.26cm,minimum height=.59cm,inner sep=1.5pt,draw},
+inp/.style={blk,draw=ocean,fill=ice,text=ocean},
+ga/.style={blk,draw=sea,fill=mint,text=sea},
+gc/.style={blk,draw=violet,fill=lilac,text=violet},
+gt/.style={blk,draw=rust,fill=sand,text=rust},
+env/.style={blk,draw=slate,fill=wash,text=ink},
+sp/.style={fill=white,inner sep=1.1pt,text=slate},
+repeat/.style={fill=white,inner xsep=3pt,inner ysep=0pt,text=ink},
+smalltag/.style={font=\footnotesize\sffamily,text=slate}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\sectiontop{PRINCIPLE}{01}{Variational bounds on MPDO fidelity}
+How close are two mixed states on a long spin chain? A chosen unitary on the purification environment gives a lower bound. An inequality valid for \emph{every} such unitary gives an upper bound. Both calculations can use the same two input tensor networks.
+
+\sub{Write the two purifications as matrices}
+Let $N$ be the number of sites. A physical configuration $s=(s_1,\ldots,s_N)$ labels a row, and an environment configuration $e=(e_1,\ldots,e_N)$ labels a column. The normalized amplitude matrices $B,Y\in\mathbb C^{d\times m}$ have $d$ physical rows and $m$ environment columns. Pad the smaller environment with zero columns if necessary. The mixed states are
+\[
+ \rho=BB^\dagger,\qquad \sigma=YY^\dagger,\qquad
+ \Frob B=\Frob Y=1,\qquad \Frob X^2=\tr(X^\dagger X).
+\]
+We assume access to purifications as matrix product states (MPS), or to equivalent contractions. Tracing out $e$ gives a matrix product density operator (MPDO). Finding a compact purification of an arbitrary density operator is a separate problem.
+
+\fullfig{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x/\j in {a/0/1,b/2.1/2,c/5.5/j,d/8.9/{N-1},f/11/N}{
+\node[inp] (u\i) at (\x,1.24) {$\xbar{B}^{[\j]}$};
+\node[inp] (l\i) at (\x,0) {$Y^{[\j]}$};
+\draw (u\i.north)--++(0,.36) node[above] {$e_{\j}$};
+\draw (l\i.south)--++(0,-.36) node[below] {$e'_{\j}$};
+\draw (u\i)--node[right] {$s_{\j}$}(l\i);
+}
+\foreach \r in {u,l}{
+\draw (\r a)--(\r b);
+\draw (\r b)--node[repeat] {$\cdots$}(\r c);
+\draw (\r c)--node[repeat] {$\cdots$}(\r d);
+\draw (\r d)--(\r f);}
+\node[left] at (-.95,.62) {$M_{e,e'}=$};
+\end{tikzpicture}}
+\captiontn{Fig. 1}{The cross matrix $M=B^\dagger Y$. Each shared physical leg is summed. A bar denotes complex conjugation. Horizontal legs are virtual bonds. Dots repeat the same connectivity with site-dependent tensors.}
+
+\sub{One objective, two directions}
+The root fidelity is the \emph{unsquared} Uhlmann fidelity. Write $\tn X$ for the sum of the singular values of $X$ and $I_m$ for the identity on the environment. Uhlmann's theorem and trace-norm duality give
+\boxx{\centering $\displaystyle
+ F(\rho,\sigma)=\tr\sqrt{\sqrt\rho\,\sigma\sqrt\rho}
+ =\tn M=\max_{U^\dagger U=I_m}\Rea\tr[(BU)^\dagger Y].$}
+The maximization is one-sided. An overall phase of $U$ absorbs the phase of the overlap.
+\par\lab{Lower bound.} Restrict $U$ to a sequential circuit and optimize its terminal unitary exactly. The resulting trace norm is small enough to compute directly.
+\par\lab{Upper bound.} Fit $Y$ by a product of two matrix product operators (MPOs). Keep the cost of the residual so every choice of the factors gives a bound.
+\sub{What determines validity?}
+Train on compressed inputs, then fix the learned tensors and rescore on the full inputs. For any valid candidates $L_i,U_j$ on the same target, $\max_i L_i\le F\le\min_j U_j$. A truncated training score alone has no such guarantee.
+\foot{The inequalities allow complex purifications. Page 4 specializes to the real dephasing data. The combined pseudocode appears on page 10.}
+\newpage
+\sectiontop{LOWER BOUND}{02}{A single unitary with a moving memory}
+Choose $k$ memory qubits and $b$ terminal qubits, with $k\le b\le N$. Write $r=2^k$ and $n=N-b$. The first $k$ environment qubits form the memory $m_0$. At step $j$, gate $G_j$ mixes a fresh qubit $e_{k+j}$ with $m_{j-1}$ and emits one qubit $d_j$ and the next memory $m_j$.
+\[
+ (G_j)_{d_j m_j,\,e_{k+j}m_{j-1}},\qquad
+ G_j^\dagger G_j=I_{2r},\qquad
+ \dim d_j=\dim e_{k+j}=2,\quad \dim m_j=r.
+\]
+\fullfig{\begin{tikzpicture}
+\foreach \i/\x/\j/\f in {a/1.6/1/{k+1},b/3.75/2/{k+2},c/7.15/j/{k+j},d/10.5/n/{k+n}}{
+ \node[ga] (g\i) at (\x,0) {$G_{\j}$};
+ \draw[->] (\x,-.95) node[below] {$e_{\f}$} --(g\i.south);
+ \draw[->] (g\i.north)--++(0,.7)node[above] {$d_{\j}$};}
+\draw[->] (-.15,0)node[left]{$m_0$}-- (ga);
+\draw[->] (ga)--node[above]{$m_1$}(gb);
+\draw[->] (gb)--node[repeat]{$\cdots$}(gc);
+\draw[->] (gc)--node[repeat]{$\cdots$}(gd);
+\draw[->] (gd)--(12.55,0)node[right]{$m_n$};
+\node[smalltag] at (5.95,-1.94) {Untouched suffix $u=(e_{k+n+1},\ldots,e_N)$};
+\draw[->] (.45,-1.94)--(2.35,-1.94);
+\draw[->] (9.55,-1.94)--(12.55,-1.94)node[right]{$u$};
+\end{tikzpicture}}
+\captiontn{Fig. 2a}{The forward unitary $V$ maps $e$ to $(\boldsymbol d,w)$. Here $\boldsymbol d=(d_1,\ldots,d_n)$ groups the emitted qubits and $w=(m_n,u)$ is the terminal register. Its dimension is $2^k 2^{b-k}=2^b$.}
+\sub{Fold the circuit to evaluate the lower bound}
+Parameterize the one-sided unitary as $U=V^\dagger(I_{2^n}\otimes W)V$. The same gates occur in $V$ and in reverse order in $V^\dagger$. This is the tied ansatz. The identity $I_{2^n}$ pairs each emitted qubit with its returning copy. Consequently
+\[
+ Z=\tr_{\boldsymbol d}(VMV^\dagger),\qquad
+ \Rea\tr(U^\dagger M)=\Rea\tr(W^\dagger Z).
+\]
+\fullfig{\begin{tikzpicture}
+\node[inp,minimum height=2.05cm] (M) at (0,0) {$M$};
+\node[ga,minimum width=2.25cm] (V) at (3.35,.74) {$V$};
+\node[ga,minimum width=2.25cm] (B) at (3.35,-.74) {$\xbar{V}$};
+\node[gt,minimum height=2.05cm] (W) at (8.35,0) {$\xbar{W}$};
+\draw (M.east)++(0,.74)--node[above]{$e$}(V.west);
+\draw (M.east)++(0,-.74)--node[below]{$e'$}(B.west);
+\draw (V.south)--node[right]{$d_1,\ldots,d_n$}(B.north);
+\draw (V.east)--node[above]{$w$}(7.72,.74);
+\draw (B.east)--node[below]{$w'$}(7.72,-.74);
+\draw[thin,dashed,rounded corners=5pt,draw=slate](-1,-1.48)rectangle(5.35,1.48);
+\node[smalltag] at (2.6,-1.72){Dashed region $=Z_{w,w'}$};
+\node[right] at (9.25,0) {$=\tr(W^\dagger Z)$};
+\end{tikzpicture}}
+\captiontn{Fig. 2b}{Contracting the two terminal legs with $\xbar W$ gives the overlap. Removing it leaves the $2^b\times 2^b$ matrix $Z$. $W$ acts on the full terminal space.}
+If $Z=P\Sigma Q^\dagger$ is a full singular value decomposition (SVD), choose $W=PQ^\dagger$. The optimized lower bound is $L=\tn Z\le F$. For Hermitian $Z$, take the spectral sign, completing any null space with signs of modulus one.
+\sub{Why a larger terminal register helps}
+Stopping one gate earlier leaves its fresh qubit in the terminal space. One can recover the old $Z$ by applying that gate and tracing its emitted qubit. Unitary invariance and trace-norm contractivity under partial trace imply $L_{b+1}\ge L_b$ for a fixed prefix. The tradeoff is a larger dense terminal matrix.
+\foot{For $N=64$, $k=5$, $b=10$, there are 54 gates of size $64\times64$. They consume $e_6,\ldots,e_{59}$. The five remaining qubits join the five memory qubits in a $1024\times1024$ terminal unitary.}
+\newpage
+\sectiontop{LOWER CONTRACTION}{03}{Contract the entire circuit one site at a time}
+The two rows of gates in Fig. 2b can be expanded without storing the unitary $V$. Let $M_i$ denote the local tensor for column $i$ of Fig. 1. Group the first $k$ columns into a prefix $P$ and the last $b-k$ into a suffix $S$. Each orange wire in the diagram sums one emitted qubit between the two copies of its gate.
+\fullfig{\begin{tikzpicture}[x=.985cm,y=1cm]
+\node[inp,minimum height=4.0cm,minimum width=1.05cm] (p) at (.68,0) {$P$};
+\node[inp,minimum height=1.84cm,minimum width=1.02cm] (s) at (11.95,0) {$S$};
+\node[gt,minimum height=4cm,minimum width=1.5cm] (w) at (14.66,0) {$\xbar W$};
+\foreach \i/\x/\j/\u in {a/3.12/1/{k+1},b/6.28/j/{k+j},c/9.51/n/{k+n}}{
+ \node[ga] (u\i) at (\x,1.55) {$G_{\j}$};
+ \node[inp] (m\i) at (\x,0) {$M_{\u}$};
+ \node[ga] (l\i) at (\x,-1.55) {$\xbar G_{\j}$};
+ \draw (m\i.north)--node[left,font=\footnotesize]{$e_{\u}$}(u\i.south);
+ \draw (m\i.south)--node[left,font=\footnotesize]{$e'_{\u}$}(l\i.north);
+}
+\foreach \i in {u,m,l}{
+ \draw (\i a)--node[repeat,pos=.64]{$\cdots$}(\i b);
+ \draw (\i b)--node[repeat,pos=.64]{$\cdots$}(\i c);}
+\draw (1.21,1.55)--node[above]{$m_0$}(ua);
+\draw (1.21,-1.55)--node[below]{$m'_0$}(la);
+\draw (p)--(ma);
+\draw (mc)--(s);
+\draw (uc)--node[above,pos=.45]{$m_n$}(13.90,1.55);
+\draw (lc)--node[below,pos=.45]{$m'_n$}(13.90,-1.55);
+\draw (12.475,.5)--node[above]{$u$}(13.90,.5);
+\draw (12.475,-.5)--node[below]{$u'$}(13.90,-.5);
+\foreach \i/\x/\j in {a/3.12/1,b/6.28/j,c/9.51/n}{
+ \draw[draw=rust,rounded corners=3pt,preaction={draw=white,line width=3pt}]
+ (\x+.38,1.25)--(\x+.38,.86)--(\x+1.04,.86)--(\x+1.04,-.86)--(\x+.38,-.86)--(\x+.38,-1.25);
+ \node[text=rust,font=\footnotesize] at (\x+1.33,.53) {$d_{\j}$};}
+\node[smalltag] at (1.02,-2.43) {$k$ sites};
+\node[smalltag] at (6.3,-2.43) {$N-b$ sequential gates};
+\node[smalltag] at (11.85,-2.43) {$b-k$ sites};
+\node[smalltag] at (14.65,-2.43) {$b$ qubits};
+\end{tikzpicture}}
+\captiontn{Fig. 2c}{The full scalar $\tr(W^\dagger Z)$. Orange wires cross the horizontal MPO bonds without connecting. The dots repeat all three rows and the orange trace at every omitted site. Remove the last node $\xbar W$ to expose $Z$.}
+\sub{A recurrence for the folded network}
+Let $L^{(0)}_\alpha=P_\alpha$ be the memory matrix obtained by contracting the first $k$ MPO tensors. The open virtual bond of $M$ is indexed by $\alpha$. At step $j$, call the next virtual bond $\beta$. For fresh-qubit indices $e,e'$ and memory indices $m,m'$, set
+\[
+ [H^{(j)}_\beta]_{(e,m),(e',m')}
+  =\sum_{\alpha}[L^{(j-1)}_\alpha]_{m,m'}\,
+                  [M_{k+j}]_{\alpha,e,e',\beta}.
+\]
+\boxx{\centering $\displaystyle L^{(j)}_\beta=
+  \tr_{d_j}\!\left(G_j H^{(j)}_\beta G_j^\dagger\right).$\par\smallskip
+Every step expands an $r\times r$ memory block to $2r\times 2r$ and reduces it back to $r\times r$.}
+Contract the remaining MPO bond with $S$. Its open indices are the suffix configurations $u,u'$ from page 2. The result is
+\[
+ Z_{(m_n,u),(m'_n,u')}=\sum_\beta
+ [L^{(n)}_\beta]_{m_n,m'_n} [S_\beta]_{u,u'} .
+\]
+\sub{Training and evaluation use the same wiring}
+If the cross MPO has bond cap $D_M$, a single propagated memory cut holds at most $D_M r^2$ entries. Training first compresses $M$ to reduce $D_M$. For the final contraction, the two input MPS bonds can be carried separately as a paired index, with the physical sum taken on demand. This avoids both a second truncation and the construction of a dense $2^N\times 2^N$ matrix.
+\sub{Terminal cost}
+The memory register sets the size of the local gates, while $b$ controls the cost of the last contraction. A dense diagonalization of a real symmetric terminal matrix uses order $2^{3b}$ operations and $2^{2b}$ storage. This is why the test can afford a larger $b$ for a final score than for every training sweep.
+\foot{For the larger test at $N=64$, $k=6$, $b=11$, the memory comprises $e_1$ through $e_6$. The 53 gates process $e_7$ through $e_{59}$. The untouched $e_{60}$ through $e_{64}$ give a terminal dimension of $64\times32=2048$.}
+\newpage
+\sectiontop{LOWER UPDATE}{04}{An orthogonal update for a tied gate}
+At the start of a training sweep, propagate the compressed cross matrix $\widetilde M$ through the gates, store the left environments and compute the optimal terminal sign. Hold this sign fixed while visiting gates in reverse order. This page uses real symmetric local environments, as in the dephasing representation on page 8.
+\sub{Contract all sites except one gate}
+Just before gate $G=G_j$, let $H_\alpha$ be the $2r\times2r$ left environment including the fresh qubit. The uncontracted MPO bond is $\alpha$. Let $R_\alpha$ be the $r\times r$ right environment obtained by pulling the terminal observable back through the suffix. In this basis both matrices are symmetric.
+\fullfig{\begin{tikzpicture}
+\node[env,minimum height=2.32cm] (l) at (0,0) {$H$};
+\node[env,minimum height=2.32cm] (r) at (10.5,0) {$R$};
+\node[ga] (u) at (5.25,.87) {$G_j$};
+\node[ga] (v) at (5.25,-.87) {$G_j$};
+\draw (.63,.87)--node[above]{$(e_{k+j},m_{j-1})$}(u.west);
+\draw (.63,-.87)--node[below]{$(e'_{k+j},m'_{j-1})$}(v.west);
+\draw (u.east)--node[above]{$m_j$}(9.87,.87);
+\draw (v.east)--node[below]{$m'_j$}(9.87,-.87);
+\draw[draw=rust] (u.south)--node[right,text=rust]{$d_j$}(v.north);
+\draw (l.north)--++(0,.68)--node[sp]{$\alpha$}(10.5,1.84)--(r.north);
+\node[smalltag] at (5.25,-1.71) {Both occurrences share one real orthogonal matrix.};
+\end{tikzpicture}}
+\captiontn{Fig. 3}{The local contraction for a fixed terminal observable. Closing the orange leg implements the partial trace. Each left leg bundles the incoming memory and the fresh qubit.}
+Write $J_\alpha=I_2\otimes R_\alpha$. The contraction and its half-gradient are
+\[
+ f(G)=\sum_\alpha\tr[J_\alpha G H_\alpha G^{\T}],\qquad
+ g=\tfrac12\nabla f=\sum_\alpha J_\alpha G H_\alpha .
+\]
+The order of the output indices in $G$ is $(d_j,m_j)$. Tying the copies makes $f$ quadratic.
+\sub{Precondition the tangent direction}
+Set $P=gG^{\T}$ and diagonalize $(P+P^{\T})/2=O\Diag(s_i)O^{\T}$. In that basis set $D=O^{\T}(P-P^{\T})O$ and form the skew-symmetric matrix
+\[
+ \Omega_{i\ell}=\frac{D_{i\ell}}{|s_i|+|s_\ell|}.
+\]
+Use a pseudoinverse, setting the entry to zero when its denominator is at most $2r\epsilon_{64}$ times the largest denominator. Here $\epsilon_{64}$ is double-precision machine epsilon. This rescaling gives a nonnegative initial slope $\sum_{i\ell}D_{i\ell}\Omega_{i\ell}$. It approximates curvature and needs no damping parameter.
+\boxx{\centering $\displaystyle G_{\rm trial}=O(I-\Omega/2)^{-1}(I+\Omega/2)O^{\T}G.$\par\smallskip
+The unit Cayley step preserves orthogonality. Accept it only if $f$ increases.}
+\sub{How the environment moves}
+For a fixed bond $\alpha$ the propagated memory block is $\tr_{d_j}(G H_\alpha G^{\T})$. In a backward sweep the corresponding pullback is $G^{\T}(I_2\otimes R_\alpha)G$. Contract the fresh-qubit indices with the local tensor of $\widetilde M$ to form the next right environment. Thus each accepted gate immediately affects the following proposal.
+\foot{A visit makes one proposal. Pull the accepted gate back into the right environment, then move left. Recompute the terminal sign on the next forward pass. No momentum or gatewise convergence test is used.}
+\newpage
+\sectiontop{UPPER BOUND}{05}{Two factors and a controlled residual}
+For any unitary $U$, Cauchy--Schwarz gives $|\tr[(BU)^\dagger Y]|\le\Frob B\Frob Y=1$. To improve this bound we can change how the two matrices are paired before applying the inequality.
+\sub{Insert a variational factor on the physical index}
+Introduce an auxiliary row index $a=(a_1,\ldots,a_N)$ with $r_a$ possible configurations. Choose arbitrary matrices $A\in\mathbb C^{r_a\times d}$ and $C\in\mathbb C^{r_a\times m}$. Define $R=Y-A^\dagger C$. For the \emph{same} environment unitary $U$,
+\[
+ \tr[(BU)^\dagger Y]
+ =\tr[(ABU)^\dagger C]+\tr[(BU)^\dagger R].
+\]
+For compatible matrices $P,Q$, $|\tr(P^\dagger Q)|\le\Frob P\Frob Q$. Applying this twice and using $\Frob{ABU}=\Frob{AB}$ and $\Frob{BU}=1$ eliminates $U$. Maximizing the left side yields
+\boxx{\centering $\displaystyle F\le\up(A,C)=
+ \underbrace{\Frob{AB}\Frob C}_{\text{product}}+
+ \underbrace{\Frob{Y-A^\dagger C}}_{\text{residual}}.$\par\smallskip
+Both MPOs are unconstrained. Any pair is admissible, even far from the optimum.}
+\sub{Why this factorization can be tight}
+If $H$ is positive definite on the physical space, choose $A=H^{1/2}$ and $C=H^{-1/2}Y$. The residual vanishes and
+\[
+ F\le\sqrt{\tr(\rho H)\tr(\sigma H^{-1})}.
+\]
+For full-rank inputs, set $T=(\rho^{1/2}\sigma\rho^{1/2})^{1/2}$ and $H_*=\rho^{-1/2}T\rho^{-1/2}$. Then $H_*\rho H_*=\sigma$ and both traces equal $\tr T=F$. Finite MPO bond dimensions generally make this inverse construction difficult. Independent factors avoid inverting a many-body operator. The residual pays for the mismatch and must be included even after training.
+\sub{What the tensors represent}
+Write the local MPOs in the order (left bond, row, column, right bond). The variational tensors are
+\[
+ A^{[j]}_{\alpha_{j-1},a_j,s_j,\alpha_j},\qquad
+ C^{[j]}_{\gamma_{j-1},a_j,e_j,\gamma_j}.
+\]
+Their horizontal bond dimensions are bounded by $D_A,D_C$, with outer bonds of dimension one. Here $a_j$, $s_j$ and $e_j$ each take two values. The auxiliary row is summed locally in $A^\dagger C$ and never propagates along the chain.
+\boxx[ice]{\lab{Example.} For $\rho=\Diag(0.8,0.2)$ and $\sigma=\Diag(0.2,0.8)$, $H=I$ gives 1. The choice $H=\Diag(1/2,2)$ gives $0.8=F$. Both have zero residual. A small residual by itself says little about tightness.}
+\foot{The positive matrix $H$ explains the variational principle. The numerical solver stores only the independent MPOs $A,C$ and their contraction environments.}
+\newpage
+\sectiontop{UPPER CONTRACTIONS}{06}{Four scalar contractions suffice}
+\sub{Form the two products by contracting one local index}
+\newcommand{\producttn}[5]{\begin{tikzpicture}
+\foreach \i/\x/\j in {l/0/1,m/2.53/j,r/5.06/N}{
+\node[ga] (u\i) at (\x,1.24) {$#1^{[\j]}$};
+\node[#3] (d\i) at (\x,0) {$#2^{[\j]}$};
+\draw (u\i.north)--++(0,.28)node[above]{$#4_{\j}$};
+\draw (d\i.south)--++(0,-.28)node[below]{$e_{\j}$};
+\draw (u\i)--node[right]{$#5_{\j}$}(d\i);}
+\foreach \i in {u,d}{\draw (\i l)--node[repeat]{$\cdots$}(\i m);
+\draw (\i m)--node[repeat]{$\cdots$}(\i r);}
+\end{tikzpicture}}
+\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle (AB)_{a,e}=\sum_s A_{a,s} B_{s,e}$\par\medskip
+\producttn{A}{B}{inp}{a}{s}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle (A^\dagger C)_{s,e}=\sum_a\xbar{A}_{a,s}C_{a,e}$\par\medskip
+\producttn{\xbar{A}}{C}{gc}{s}{a}
+\end{minipage}
+\captiontn{Fig. 4a}{Contract $s_j$ on the left and $a_j$ on the right. In $A^\dagger$ the two vertical legs have exchanged roles. Each horizontal row has its own bond dimension.}
+\sub{Close all open indices}
+Each node below represents a whole MPO. Each wire sums a configuration over the chain, with $s'$ and $a'$ independent copies of the physical and auxiliary indices. A matrix product is evaluated one column at a time.
+\newcommand{\fourloop}[8]{\begin{tikzpicture}
+\node[#1] (a) at (0,0) {$#2$};
+\node[ga] (b) at (2,0) {$#3$};
+\node[ga] (c) at (4,0) {$#4$};
+\node[#1] (d) at (6,0) {$#5$};
+\draw (a)--node[above]{$#6$}(b)--node[above]{$#7$}(c)--node[above]{$#8$}(d);
+\draw (a.north)--++(0,.48)--node[sp]{$e$}(6,.77)--(d.north);
+\end{tikzpicture}}
+\par\medskip\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle n_1=\Frob{AB}^2$\par\smallskip
+\fourloop{inp}{B}{A}{\xbar{A}}{\xbar{B}}{s}{a}{s'}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle n_2=\Frob C^2$\par\smallskip
+\begin{tikzpicture}
+\node[gc] (a) at (0,0) {$C$};
+\node[gc] (b) at (3,0) {$\xbar C$};
+\draw (a)--node[above]{$a$}(b);
+\draw (a.north)--++(0,.48)--node[sp]{$e$}(3,.77)--(b.north);
+\end{tikzpicture}
+\end{minipage}
+\par\medskip
+\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle g_0=\tr(Y^\dagger A^\dagger C)$\par\smallskip
+\begin{tikzpicture}
+\node[inp] (a) at (0,0) {$\xbar Y$};
+\node[ga] (b) at (2.46,0) {$\xbar A$};
+\node[gc] (c) at (4.92,0) {$C$};
+\draw (a)--node[above]{$s$}(b)--node[above]{$a$}(c);
+\draw (a.north)--++(0,.48)--node[sp]{$e$}(4.92,.77)--(c.north);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+$\displaystyle n_3=\Frob{A^\dagger C}^2$\par\smallskip
+\fourloop{gc}{C}{\xbar{A}}{A}{\xbar C}{a}{s}{a'}
+\end{minipage}
+\par\medskip\captiontn{Fig. 4b}{The first row gives the product term. The second row gives the cross term and squared norm needed to evaluate the residual.}
+\boxx{\centering $\displaystyle \up=\sqrt{n_1 n_2}+\sqrt{1-2\Rea g_0+n_3}.$}
+\sub{A final scalar minimization}
+On the full inputs replace $C$ by $cC$, where $c\ge0$. Set $v=\sqrt{n_1 n_2}$, $w=\Rea g_0$ and $z=n_3$. The score is $cv+\sqrt{1-2cw+c^2z}$. Use $c_*=0$ if $w\le v$. Otherwise $z\ge w^2>v^2$ by Cauchy--Schwarz and a minimizing scale is
+\[
+ c_* = \frac{w-v\sqrt{(z-w^2)/(z-v^2)}}{z}.
+\]
+\sub{What must be stored during a sweep?}
+Across a cut, $n_1$ carries two virtual bonds of $A$ and two of $B$. For $n_3$ they are two of $A$ and two of $C$. The overlap $g_0$ has one each of $A,C,Y$. If $D_B,D_Y$ bound the input bonds, their environment sizes are at most $D_A^2D_B^2$, $D_A^2D_C^2$ and $D_A D_C D_Y$ entries. The canonical gauge for $C$ makes $n_2$ local.
+\foot{The scale is optimized after training. The choice $c=0$ recovers 1. The residual is a difference of whole operators. Subtracting tensors at each site would give a different network.}
+\newpage
+\sectiontop{UPPER UPDATE}{07}{One quadratic solve per tensor visit}
+At site $j$ combine the four indices of $A^{[j]}$ into a vector $x=\vecz(A^{[j]})$. Contract sites $1$ through $j-1$ into a left environment $\mathcal L$ and sites $j+1$ through $N$ into a right environment $\mathcal R$. The environments are different for each scalar.
+\par\medskip\newcommand{\partialtn}[2]{\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[env,minimum height=#2,minimum width=.94cm] (l) at (-2.22,0) {$\mathcal L$};
+\node[env,minimum height=#2,minimum width=.94cm] (r) at (2.22,0) {$\mathcal R$};
+\ifnum#1=3
+\foreach \i/\y/\c/\z in {a/1.07/ga/{\xbar A},b/0/gc/C,c/-1.07/inp/{\xbar Y}}{
+ \draw (-1.75,\y)--(1.75,\y);
+ \node[\c] (\i) at (0,\y) {$\z^{[j]}$};}
+\draw (a)--node[right]{$a_j$}(b)--node[right]{$e_j$}(c);
+\draw[draw=rust] (a.north)--(0,1.79)--node[sp,text=rust]{$s_j$}(3.13,1.79)--(3.13,-1.79)--(0,-1.79)--(c.south);
+\draw[draw=sea,dashed,rounded corners=3pt](-.78,.66)rectangle(.78,1.48);
+\else
+\foreach \i/\y/\c/\z in {a/1.605/ga/{\xbar A},b/.535/gc/C,c/-.535/gc/{\xbar C},d/-1.605/ga/A}{
+ \draw (-1.75,\y)--(1.75,\y);
+ \node[\c] (\i) at (0,\y) {$\z^{[j]}$};}
+\draw (a)--node[right]{$a_j$}(b)--node[right]{$e_j$}(c)--node[right]{$a'_j$}(d);
+\draw[draw=rust] (a.north)--(0,2.32)--node[sp,text=rust]{$s_j$}(3.13,2.32)--(3.13,-2.32)--(0,-2.32)--(d.south);
+\foreach \y in {1.605,-1.605}{\draw[draw=sea,dashed,rounded corners=3pt](-.78,\y-.41)rectangle(.78,\y+.41);}
+\fi
+\end{tikzpicture}}
+\begin{minipage}[c]{.49\linewidth}\centering
+$g_0=x^\dagger h$\par\smallskip\partialtn{3}{2.72cm}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\centering
+$n_3=x^\dagger Qx$\par\smallskip\partialtn{4}{3.68cm}
+\end{minipage}
+\par\medskip\captiontn{Fig. 5}{Opening one dashed site gives the vector $h$. Opening both gives a positive semidefinite Gram matrix $Q$. Likewise $n_1=x^\dagger Px$. To apply $Q$ to a trial vector, insert the reshaped vector in the lower slot and leave the upper slot open.}
+\sub{Replace the square roots by a tangent upper bound}
+With the current $A,C$, define $p=\Frob{AB}$, $q=\Frob C$, $t=\Frob{Y-A^\dagger C}$ and $\lambda=q/p$. Assume $p,q,t>0$. Freeze $\lambda,t$. Two uses of $2ab\le a^2+b^2$ give, for any trial pair $A',C'$,
+\[
+ \up(A',C')\le\tfrac12\left[\lambda\Frob{A'B}^2+\lambda^{-1}\Frob{C'}^2+
+ t^{-1}\Frob{Y-A'^\dagger C'}^2+t\right].
+\]
+Equality holds at the current pair. Varying only $x$ gives a quadratic $\tfrac12x^\dagger T x-\Rea(x^\dagger f)$ up to a constant. After updating $A^{[j]}$, refresh the weights and do the same for $y=\vecz(C^{[j]})$. In mixed canonical form, $n_2=y^\dagger y$. Define $Q_C,h_C$ by $n_3=y^\dagger Q_C y$ and $g_0=h_C^\dagger y$.
+\boxx{\centering $\displaystyle
+ T_A=\lambda P+Q/t,\quad f_A=h/t,\qquad
+ T_C=\lambda^{-1} I+Q_C/t,\quad f_C=h_C/t.$}
+\sub{Compute the direction and step length}
+For the current variable $v$ take $g=Tv-f$. Approximately solve $Td=-g$ by diagonally preconditioned conjugate gradients (PCG), using the full training Gram action. For positive curvature set $\alpha=-\Rea(g^\dagger d)/(d^\dagger Td)$. Accept $v+\alpha d$ only if the original training cost falls. Move both centers by QR factorization, absorbing the triangular factors into the next site.
+\boxx[ice]{\lab{Why a unit multiplier works.} Along $d$ the quadratic changes by $\alpha\Rea(g^\dagger d)+\alpha^2d^\dagger Td/2$. At the stated step this equals $-[\Rea(g^\dagger d)]^2/(2d^\dagger Td)\le0$. Tangency transfers this decrease to the original local cost in exact arithmetic.}
+The preconditioner divides component $i$ by $\max(T_{ii},\epsilon_{32}\max_j T_{jj})$, with a machine-tiny safeguard. Here $\epsilon_{32}$ is single-precision machine epsilon, matching the precision of the cached environments. No low-rank projection of the Gram action is made.
+\foot{No relaxation multiplier is needed. In a zero-norm or zero-curvature case one can skip the update and retain the previous factors. The tested solver assumes a nonzero residual during the local solve.}
+\newpage
+\sectiontop{NUMERICAL PROTOCOL}{08}{From a spin model to a scored interval}
+\sub{Build two local purifications}
+Let $X_i,Y_i,Z_i$ be Pauli matrices at site $i$. In a basis where the noise operator has eigenvalue $s_j=\pm1$, the local environment vector at error probability $\nu$ is
+\[
+ h(s_j)=\big(\sqrt{1-\nu},\ s_j\sqrt{\nu}\big).
+\]
+If $\psi$ and $\phi$ are the two pure input amplitudes, define $B_{s,e}=\psi(s)\prod_j h(s_j)_{e_j}$ and $Y_{s,e}=\phi(s)\prod_j h(s_j)_{e_j}$ with $e_j=0,1$. The same real vector occurs on both sides. Each physical configuration contributes a real symmetric rank-one environment matrix to $M$ with a possibly signed weight $\psi(s)\phi(s)$. This is why the tied update uses real symmetric blocks.
+\par\lab{Ising conformal field theory (CFT) code.} Use the two lowest even-parity states of the periodic critical Ising chain $-\sum_i(X_iX_{i+1}+Z_i)$. Each site undergoes a Pauli $X$ or $Z$ error, independently with probability $0.15$. Use the eigenbasis of the chosen Pauli operator.
+\par\lab{XXZ and strong-to-weak spontaneous symmetry breaking (SWSSB).} Use the zero-magnetization ground state of $-\sum_i(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y+\Delta S_i^zS_{i+1}^z)$ with periodic boundaries and $S^a$ equal to half the corresponding Pauli matrix. Each bond undergoes an independent $X_iX_{i+1}$ error with probability $q$. The second state is obtained with the probe $X_{N/4}X_{3N/4}$. For $X$ eigenvalues $x_i$, use dual variables $s_i=x_i x_{i+1}$ and $\nu=q$. The probe becomes a sign string over the central half of the dual chain.
+\sub{Training budgets}
+\lab{Circuit.} Compress both pure inputs to bond dimension 18 and the resulting cross MPO to 36. Use the ordinary Frobenius truncation. With eight terminal qubits, train at $k=4,5,6$ for $48,24,16$ sweeps, respectively. Embed the previous gates by passing the extra memory qubit through unchanged, with the initial wire order adjusted. Start with identities except for the long XXZ chains. There, use swaps that retain two disjoint nearest-neighbor pairs among the first $N-4$ sites. Choose the pairs maximizing the trace norm of their four-site marginal of the training MPO. Score with $b=10,11$.
+\par\lab{Product.} Start with $A=I$ and $C$ obtained by lifting half of the unnormalized rank-8 truncation of the second MPS. Before compression $Y/2$ minimizes $\Frob C^2+\Frob{Y-C}^2$. Each of the four standard stages uses six one-way passes and at most nine PCG iterations per tensor, with relative preconditioned residual tolerance $10^{-6}$. Only the first MPS is truncated during the sweeps.
+\boxx[ice]{\centering\small
+\begin{tabular}{lcccc}
+\textbf{Resource stage} & 1 & 2 & 3 & 4 \\
+$(D_A,D_C)$ & $(8,10)$ & $(16,14)$ & $(24,20)$ & $(32,26)$ \\
+First MPS bond cap & 10 & 12 & 16 & 20
+\end{tabular}}
+\sub{Additional calculations at $N=64$}
+All three XXZ circuits were also trained from scratch with input cap 22, cross-MPO cap 52, nine terminal qubits and $72,36,24$ sweeps. For Ising Z and both XXZ chains at $q=0.1$, a fifth product stage used $(D_A,D_C)=(36,30)$ with first-input cap 22 and four passes. Ising Z and XXZ at $\Delta=0.5$, $q=0.1$ received two more passes at these caps (stage 6). The table reports the best fully rescored endpoints.
+\par\lab{Numerical safeguards.} Training can store environments in single precision. Full scores use double precision. Two XXZ runs resumed from $k=5$ after an SVD failed to converge. A QR-based SVD fallback computes the same polar factor when the default solver fails.
+\foot{The stored inputs are always used in the final contractions. Enlargements reuse only the solution just trained. No tensors from the historical reference optima are used as starting values.}
+\newpage
+\sectiontop{VALIDATION}{09}{Comparison with the strongest prior bounds}
+Each endpoint is compared with the best verified project result on the same target. Write the reference as $[L_{\rm ref},U_{\rm ref}]$ and the independently trained interval as $[L,U]$. A tighter result incurs no penalty. Using absolute differences gives the same decisions. We compare unrounded values.
+\boxx{\centering $\displaystyle d_L=\max(0,L_{\rm ref}-L),\qquad d_U=\max(0,U-U_{\rm ref}).$\par\smallskip
+A case passes if \textbf{both} $d_L<0.01$ and $d_U<0.01$.}
+\sub{Six primary cases and two supplementary tests}
+XXZ A uses $(\Delta,q)=(0.5,0.1)$, XXZ B uses $(0.5,0.2)$ and XXZ C uses $(0.8,0.1)$. Both Ising channels use error probability $0.15$.
+\par\medskip
+\begingroup\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.29}
+\noindent\resizebox{\linewidth}{!}{\begin{tabular}{@{}lr|rrr|rrr|l@{}}
+\sffamily\bfseries Case & $N$ & $L_{\rm ref}$ & $L$ & $d_L$ & $U_{\rm ref}$ & $U$ & $d_U$ & \sffamily\bfseries Test \\
+\hline
+Ising Z & 24 & 0.454080 & 0.448246 & 0.005834 & 0.475316 & 0.480314 & 0.004998 & \textcolor{sea}{\textbf{Pass}} \\
+Ising Z & 64 & 0.283207 & 0.274169 & 0.009038 & 0.326553 & 0.335995 & 0.009442 & \textcolor{sea}{\textbf{Pass}} \\
+Ising X & 24 & 0.747400 & 0.747730 & 0.000000 & 0.765815 & 0.764455 & 0.000000 & \textcolor{sea}{\textbf{Pass}} \\
+Ising X & 64 & 0.776062 & 0.772752 & 0.003310 & 0.804568 & 0.807170 & 0.002602 & \textcolor{sea}{\textbf{Pass}} \\
+XXZ A & 24 & 0.397039 & 0.399116 & 0.000000 & 0.453519 & 0.451911 & 0.000000 & \textcolor{sea}{\textbf{Pass}} \\
+XXZ A & 64 & 0.278079 & 0.272747 & 0.005332 & 0.327503 & 0.342760 & 0.015257 & \textcolor{rust}{\textbf{Fail}} \\
+\hline
+XXZ B & 64 & 0.333938 & 0.307692 & 0.026246 & 0.494281 & 0.503739 & 0.009458 & \textcolor{rust}{\textbf{Fail}} \\
+XXZ C & 64 & 0.383536 & 0.382155 & 0.001380 & 0.437078 & 0.440587 & 0.003508 & \textcolor{sea}{\textbf{Pass}} \\
+\end{tabular}}\par\endgroup
+\captiontn{Table 1}{5 of the six primary cases and 6 of all eight cases pass both tests. The last two rows are the supplementary tests.}
+\sub{What limits the comparison?}
+For XXZ A at $N=64$, enlarging the lower training space increases $L$ from $0.266438$ to $0.272747$. The simplified product upper bound gives $0.342760$ after full scoring. To pass it needs to be below $0.337503$ (rounded). The earlier product bound was $0.354378$. The stronger reference $0.327503$ used a positive metric and an anti-Hermitian correction, exploiting the Hermiticity of $B^\dagger Y$.
+\sub{State errors and numerical checks}
+For Ising, $\theta$ bounds the sum of the two input errors measured in the angle $\arccos F$. The triangle inequality gives the correction on page 10. We use $\theta=4.35260\times10^{-5}$ at $N=24$ and $1.76231\times10^{-3}$ at $N=64$. The XXZ intervals refer to the saved normalized dual MPS, with $\theta=0$. They do not bound errors from ground-state preparation or the earlier dual compression.
+\par
+On random eight-site examples, the folded lower contraction and all four upper scalars agree with dense calculations within $10^{-12}$. The full upper scores agree under reversal to $10^{-10}$. The final gate orthogonality defects are below $10^{-10}$. These are floating-point checks without interval arithmetic.
+\foot{Sources\quad Project tables \texttt{MPDO\_Ising\_learned.csv} and \texttt{XXZ\_upper\_addon.csv}. The benchmark CSV lists the source columns, per-stage bounds and input corrections.}
+\newpage
+\sectiontop{PSEUDOCODE}{10}{A complete sweep and scoring algorithm}
+\newcommand{\al}[3]{\noindent\makebox[1.65em][r]{\scriptsize\sffamily\color{slate}#1}\hspace{.95em}\hspace*{#2em}\parbox[t]{\dimexpr\linewidth-2.7em-#2em\relax}{\raggedright #3\strut}\par}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\partalgo}[1]{\vspace{4pt}\noindent{\color{rulec}\rule{\linewidth}{.6pt}}\par\vspace{1pt}{\sffamily\bfseries\color{ocean}#1}\par\vspace{2pt}}
+\boxx[wash]{\setlength{\parskip}{2.3pt}\small\raggedright
+{\large\sffamily\bfseries Algorithm 1\quad Variational root-fidelity interval}\par\smallskip
+\kw{Input}\quad Normalized $B,Y$ in the real dephasing form on page 8, circuit and MPO budgets, and a total input angle allowance $\theta$ (default zero).\par
+\kw{Output}\quad Two numbers $L,U$ with $L\le F\le U$ in exact arithmetic.
+\partalgo{A\quad Train a tied circuit and compute its lower bound}
+\al{1}{0}{Build $\widetilde M$ from compressed input MPS and truncate its virtual bonds.}
+\al{2}{0}{Initialize the gates $G_j$ with identities or the four-site pilot on page 8.}
+\al{3}{0}{\kw{for each} memory size $k$ in increasing order, lift the previous gates if needed.}
+\al{4}{1.2}{\kw{repeat} for the specified number of training sweeps}
+\al{5}{2.4}{Contract forward on $\widetilde M$, cache the left blocks, then close the suffix to form $\widetilde Z$.}
+\al{6}{2.4}{Set $W=\sign(\widetilde Z)$ by eigendecomposition and form the right environment.}
+\al{7}{2.4}{\kw{for} $j=N-b_{\rm train},\ldots,1$}
+\al{8}{3.6}{Form $g$ from $H_\alpha,R_\alpha$ and propose the Cayley step on page 4.}
+\al{9}{3.6}{Accept only a positive fixed-$W$ gain. Pull the retained gate into the right block.}
+\al{10}{1.2}{Restore each gate's orthogonality by polar decomposition after this stage.}
+\al{11}{0}{For each $b\ge b_{\rm train}$ to be scored, retain the first $N-b$ gates. Contract the full inputs and compute $L_b=\tn{\tr_{\boldsymbol d}(V B^\dagger Y V^\dagger)}$. Set $L_0=\max_b L_b$.}
+\partalgo{B\quad Train two MPOs and compute their upper bound}
+\al{12}{0}{Initialize $A=I$, $C=\operatorname{Compress}(Y/2)$ without renormalizing. Set $U_0=1$.}
+\al{13}{0}{\kw{for each} stage $(D_A,D_C,\chi)$, enlarge the MPOs and prepare $B_\chi$ from the first input MPS truncated to bond cap $\chi$.}
+\al{14}{1.2}{Canonicalize $A,C$ at the first site. Build right environments for $n_1,n_3,g_0$ using $B_\chi,Y$.}
+\al{15}{1.2}{\kw{for each} pass, alternate direction and visit sites in order.}
+\al{16}{2.4}{\kw{for each} site $j$, update $A^{[j]}$ first and $C^{[j]}$ second.}
+\al{17}{3.6}{Before each update refresh $p,q,t,\lambda$. Form the page 7 action $T$ and vector $f$.}
+\al{18}{3.6}{Use PCG for $Td\simeq -(Tv-f)$. Take the analytic step if it lowers the training cost.}
+\al{19}{3.6}{After both updates move the two QR centers and advance the environments.}
+\al{20}{1.2}{Rescore on $B,Y$, obtain $c_*$ on page 6, and set $U_0\gets\min(U_0,\up(A,c_*C))$.}
+\partalgo{C\quad Transfer the interval to the target states}
+\al{21}{0}{Set $L\gets\cos\!\big(\min\{\pi/2,\arccos L_0+\theta\}\big)$.}
+\al{22}{0}{Set $U\gets\cos\!\big(\max\{0,\arccos U_0-\theta\}\big)$. \kw{return} $[L,U]$.}
+}
+\foot{The two optimizations are independent and can run in parallel. Keep the tightest valid endpoints across any independent runs on the same target.}
+\end{document}
