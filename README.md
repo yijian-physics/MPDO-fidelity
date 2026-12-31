@@ -9,6 +9,8 @@ Collaborators: Yuhan Liu and Yijian Zou
 
 ## Variational lower and upper bounds
 
+[**Talk · Tighter bounds on MPDO fidelity**](variational_bounds/docs/talk/README.md) walks through the two bounds, the [Ising code](variational_bounds/docs/talk/README.md#5-ising-codewords) and the [XXZ fidelity correlator](variational_bounds/docs/talk/README.md#6-the-xxz-fidelity-correlator).
+
 The [Python package](variational_bounds/) computes intervals for the unsquared
 Uhlmann fidelity of real qubit MPS under dephasing. It includes the
 [algorithm and tensor network diagrams](variational_bounds/docs/MPDO_fidelity_simplified.pdf),

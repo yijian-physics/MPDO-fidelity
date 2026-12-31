@@ -2,7 +2,7 @@
 
 Compute a lower and an upper bound on the **unsquared Uhlmann fidelity** of two matrix product density operators (MPDOs). The implementation accepts real, normalized qubit matrix product states (MPS) in a shared dephasing basis. It includes the Ising conformal field theory code and XXZ strong-to-weak spontaneous symmetry breaking (SWSSB) examples.
 
-[Illustrated algorithm note](docs/MPDO_fidelity_simplified.pdf) · [LaTeX source](docs/MPDO_fidelity_simplified.tex) · [Benchmarks](benchmarks/) · [Optional XXZ methods](improvements/)
+[Markdown talk](docs/talk/README.md) · [Illustrated algorithm note](docs/MPDO_fidelity_simplified.pdf) · [LaTeX source](docs/MPDO_fidelity_simplified.tex) · [Benchmarks](benchmarks/) · [Optional XXZ methods](improvements/)
 
 ## Run an example
 

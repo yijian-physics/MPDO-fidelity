@@ -4,6 +4,8 @@ The two methods in this directory can be run independently. [Fixed blocks](FIXED
 
 ## Results with both options
 
+[See the two noise strengths side by side in the talk](../docs/talk/README.md#7-when-the-xxz-intervals-separate).
+
 For each row, the lower bound comes from a fresh two-window optimization. The upper bound comes from contracting a previously trained weighted MPO on the full input and refitting its scalar coefficients. Both columns use unsquared fidelity. These optional results leave the original [benchmark table](../benchmarks/) unchanged.
 
 | Case | Two-window lower | Weighted upper | Historical interval |

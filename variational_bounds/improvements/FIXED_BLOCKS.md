@@ -1,5 +1,7 @@
 # Two-window lower bound for the XXZ probe
 
+[The XXZ example in the talk](../docs/talk/README.md#7-when-the-xxz-intervals-separate) combines this lower bound with the [weighted upper bound](README.md#why-the-correction-works).
+
 The probe flips the sign on the middle half of the dual spin chain. A measurement on the environment near either end of this string is sensitive to that change. This optional method uses those locations explicitly. It gives a second lower bound, independently of the sequential circuit.
 
 Run from `variational_bounds/` after installing the package.

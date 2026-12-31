@@ -1,6 +1,6 @@
 # Ising fidelity under a matched CPU budget
 
-[Three-page report](Ising_Z_benchmark.pdf) · [Results table](Ising_Z_matched.csv) · [LaTeX source](Ising_Z_benchmark.tex) · [Numerical checks](verify.py)
+[Talk on the matched comparison](../../docs/talk/README.md#8-a-matched-cpu-budget) · [Three-page report](Ising_Z_benchmark.pdf) · [Results table](Ising_Z_matched.csv) · [LaTeX source](Ising_Z_benchmark.tex) · [Numerical checks](verify.py)
 
 How accurately can the two solvers estimate **unsquared Uhlmann fidelity** before a single CPU budget expires? We compare the [Liu–Zou (LZ) solver](../../src/mpdo_bounds/) with [our independent implementation](lm.py) of the Lee–Moon (LM) trace-norm algorithm. The test uses the two lowest even-parity states of the periodic critical Ising chain $H=-\sum_i(X_i X_{i+1}+Z_i)$. Each site undergoes a $Z$ error independently with probability $0.15$.
 

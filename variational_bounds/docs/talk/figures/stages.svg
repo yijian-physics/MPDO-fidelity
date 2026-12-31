@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="255" viewBox="0 0 960 255" role="img" aria-labelledby="title desc">
+<title id="title">Convergence of the Ising Z upper bound at 64 sites</title>
+<desc id="desc">Six rescored upper bounds fall from 0.48264 to 0.33599. The fixed lower endpoint is 0.27417. Both sides include the input angle allowance. Each horizontal position is one training stage.</desc>
+<rect width="960" height="255" rx="10" fill="#F6F9FB"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#142E43">
+<path d="M 71 165.4 L 929 165.4" stroke="#CDDBE4" stroke-width="1.5"/>
+<text x="55" y="171.4" text-anchor="end" font-size="16" font-weight="400" fill="#466176">0.30</text>
+<path d="M 71 101.4 L 929 101.4" stroke="#CDDBE4" stroke-width="1.5"/>
+<text x="55" y="107.4" text-anchor="end" font-size="16" font-weight="400" fill="#466176">0.40</text>
+<path d="M 71 37.4 L 929 37.4" stroke="#CDDBE4" stroke-width="1.5"/>
+<text x="55" y="43.4" text-anchor="end" font-size="16" font-weight="400" fill="#466176">0.50</text>
+<path d="M 121 48.51 L 267 110.34" stroke="#185584" stroke-width="3"/>
+<path d="M 267 110.34 L 413 129.06" stroke="#185584" stroke-width="3"/>
+<path d="M 413 129.06 L 559 138.05" stroke="#185584" stroke-width="3"/>
+<path d="M 559 138.05 L 705 141.5" stroke="#185584" stroke-width="3"/>
+<path d="M 705 141.5 L 851 142.36" stroke="#185584" stroke-width="3"/>
+<circle cx="121" cy="48.51" r="6.3" fill="#185584"/>
+<text x="121" y="33.51" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.4827</text>
+<text x="121" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(8, 10)</text>
+<circle cx="267" cy="110.34" r="6.3" fill="#185584"/>
+<text x="267" y="95.34" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.3861</text>
+<text x="267" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(16, 14)</text>
+<circle cx="413" cy="129.06" r="6.3" fill="#185584"/>
+<text x="413" y="114.06" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.3568</text>
+<text x="413" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(24, 20)</text>
+<circle cx="559" cy="138.05" r="6.3" fill="#185584"/>
+<text x="559" y="123.05" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.3428</text>
+<text x="559" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(32, 26)</text>
+<circle cx="705" cy="141.5" r="6.3" fill="#185584"/>
+<text x="705" y="126.5" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.3374</text>
+<text x="705" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(36, 30)</text>
+<circle cx="851" cy="142.36" r="6.3" fill="#185584"/>
+<text x="851" y="127.36" text-anchor="middle" font-size="19" font-weight="700" fill="#185584">0.3360</text>
+<text x="851" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#142E43">(36, 30)</text>
+<path d="M 71 181.93 L 929 181.93" stroke="#00685F" stroke-width="2.4" stroke-dasharray="8 5"/>
+<rect x="96" y="165.93" width="154" height="28" rx="0" fill="#F6F9FB" stroke="none" stroke-width="0"/>
+<text x="171" y="187.93" text-anchor="middle" font-size="18" font-weight="700" fill="#00685F">L = 0.2741</text>
+<text x="916" y="33" text-anchor="end" font-size="16" font-weight="700" fill="#185584" letter-spacing="1.3">UPPER BOUND</text>
+<text x="480" y="244" text-anchor="middle" font-size="17" font-weight="400" fill="#466176">MPO bond caps (A, C) by stage</text>
+</g>
+</svg>

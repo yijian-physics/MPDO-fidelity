@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="205" viewBox="0 0 960 205" role="img" aria-labelledby="title desc">
+<title id="title">How the two products are contracted</title>
+<desc id="desc">For AB, contract physical s to expose auxiliary a and environment e. For A dagger C, contract auxiliary a to expose physical s and environment e. Horizontal bonds continue independently in each row.</desc>
+<rect width="960" height="205" rx="10" fill="#F6F9FB"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#142E43">
+<path d="M 478 20 L 478 185" stroke="#CDDBE4" stroke-width="1.5"/>
+<text x="100" y="112" text-anchor="middle" font-size="27" font-weight="700" fill="#142E43">AB</text>
+<path d="M 268 14 L 268 191" stroke="#142E43" stroke-width="2.5"/>
+<path d="M 164 55 L 372 55" stroke="#00685F" stroke-width="2.5"/>
+<rect x="232" y="34" width="72" height="42" rx="6" fill="#DEF3EB" stroke="#00685F" stroke-width="2"/>
+<text x="268" y="63" text-anchor="middle" font-size="23" font-weight="700" fill="#00685F">A</text>
+<path d="M 164 150 L 372 150" stroke="#185584" stroke-width="2.5"/>
+<rect x="232" y="129" width="72" height="42" rx="6" fill="#E3EFF9" stroke="#185584" stroke-width="2"/>
+<text x="268" y="158" text-anchor="middle" font-size="23" font-weight="700" fill="#185584">B</text>
+<text x="284" y="25" text-anchor="start" font-size="20" font-weight="700" fill="#466176" font-style="italic">a</text>
+<text x="284" y="109" text-anchor="start" font-size="20" font-weight="700" fill="#A14114" font-style="italic">s</text>
+<text x="284" y="191" text-anchor="start" font-size="20" font-weight="700" fill="#466176" font-style="italic">e</text>
+<text x="315" y="109" text-anchor="start" font-size="17" font-weight="400" fill="#A14114">summed</text>
+<text x="578" y="112" text-anchor="middle" font-size="27" font-weight="700" fill="#142E43">A†C</text>
+<path d="M 746 14 L 746 191" stroke="#142E43" stroke-width="2.5"/>
+<path d="M 642 55 L 850 55" stroke="#00685F" stroke-width="2.5"/>
+<rect x="710" y="34" width="72" height="42" rx="6" fill="#DEF3EB" stroke="#00685F" stroke-width="2"/>
+<text x="746" y="63" text-anchor="middle" font-size="23" font-weight="700" fill="#00685F">A</text>
+<path d="M 737 43 L 755 43" stroke="#00685F" stroke-width="1.8"/>
+<path d="M 642 150 L 850 150" stroke="#643B88" stroke-width="2.5"/>
+<rect x="710" y="129" width="72" height="42" rx="6" fill="#F1E9F8" stroke="#643B88" stroke-width="2"/>
+<text x="746" y="158" text-anchor="middle" font-size="23" font-weight="700" fill="#643B88">C</text>
+<text x="762" y="25" text-anchor="start" font-size="20" font-weight="700" fill="#466176" font-style="italic">s</text>
+<text x="762" y="109" text-anchor="start" font-size="20" font-weight="700" fill="#A14114" font-style="italic">a</text>
+<text x="762" y="191" text-anchor="start" font-size="20" font-weight="700" fill="#466176" font-style="italic">e</text>
+<text x="793" y="109" text-anchor="start" font-size="17" font-weight="400" fill="#A14114">summed</text>
+</g>
+</svg>

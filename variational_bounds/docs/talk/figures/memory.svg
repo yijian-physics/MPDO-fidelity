@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="222" viewBox="0 0 960 222" role="img" aria-labelledby="title desc">
+<title id="title">One forward pass with a two-qubit memory</title>
+<desc id="desc">Six environment qubits enter. The first two carry memory. Gates take qubits 3, 4 and 5 in turn, emitting one qubit each. Trace the emitted qubits out of V M V dagger. The last memory and untouched qubit 6 form the three-qubit terminal register.</desc>
+<rect width="960" height="222" rx="10" fill="#F6F9FB"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#142E43">
+<rect x="692" y="13" width="252" height="196" rx="8" fill="#DEF3EB" stroke="none" stroke-width="0"/>
+<text x="818" y="41" text-anchor="middle" font-size="16" font-weight="700" fill="#00685F" letter-spacing="1.3">KEEP 3 QUBITS</text>
+<text x="399" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#A14114" letter-spacing="1.3">TRACE OUT</text>
+<path d="M 191 38 L 598 38" stroke="#A14114" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M 229 40 L 229 170" stroke="#142E43" stroke-width="2.4"/>
+<text x="243" y="66" text-anchor="start" font-size="20" font-weight="700" fill="#A14114">d₁</text>
+<text x="229" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#185584">e₃</text>
+<path d="M 398 40 L 398 170" stroke="#142E43" stroke-width="2.4"/>
+<text x="412" y="66" text-anchor="start" font-size="20" font-weight="700" fill="#A14114">d₂</text>
+<text x="398" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#185584">e₄</text>
+<path d="M 567 40 L 567 170" stroke="#142E43" stroke-width="2.4"/>
+<text x="581" y="66" text-anchor="start" font-size="20" font-weight="700" fill="#A14114">d₃</text>
+<text x="567" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#185584">e₅</text>
+<path d="M 114 106 L 726 106" stroke="#00685F" stroke-width="3.5"/>
+<path fill="#00685F" d="M 726 106 l -10 -6 v 12 Z"/>
+<rect x="187" y="80" width="84" height="52" rx="7" fill="#FFFFFF" stroke="#00685F" stroke-width="2.5"/>
+<text x="229" y="114" text-anchor="middle" font-size="25" font-weight="700" fill="#00685F">G₁</text>
+<rect x="356" y="80" width="84" height="52" rx="7" fill="#FFFFFF" stroke="#00685F" stroke-width="2.5"/>
+<text x="398" y="114" text-anchor="middle" font-size="25" font-weight="700" fill="#00685F">G₂</text>
+<rect x="525" y="80" width="84" height="52" rx="7" fill="#FFFFFF" stroke="#00685F" stroke-width="2.5"/>
+<text x="567" y="114" text-anchor="middle" font-size="25" font-weight="700" fill="#00685F">G₃</text>
+<text x="24" y="90" text-anchor="start" font-size="18" font-weight="700" fill="#466176">Memory</text>
+<text x="24" y="117" text-anchor="start" font-size="23" font-weight="700" fill="#00685F">e₁, e₂</text>
+<text x="741" y="112" text-anchor="start" font-size="21" font-weight="700" fill="#00685F">Final memory</text>
+<text x="24" y="188" text-anchor="start" font-size="22" font-weight="700" fill="#185584">e₆</text>
+<path d="M 62 181 L 172 181" stroke="#185584" stroke-width="2"/>
+<path d="M 172 181 L 172 207" stroke="#185584" stroke-width="2"/>
+<path d="M 172 207 L 651 207" stroke="#185584" stroke-width="2"/>
+<path d="M 651 207 L 651 181" stroke="#185584" stroke-width="2"/>
+<path d="M 651 181 L 726 181" stroke="#185584" stroke-width="2"/>
+<path fill="#185584" d="M 726 181 l -10 -6 v 12 Z"/>
+<text x="741" y="188" text-anchor="start" font-size="21" font-weight="700" fill="#185584">Untouched e₆</text>
+</g>
+</svg>
