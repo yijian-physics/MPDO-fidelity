@@ -13,9 +13,7 @@ The new lower and upper bounds together give **[0.60653, 0.61238]**. Exact diago
 
 In [our original paper, Eqs. (4)–(5)](https://arxiv.org/pdf/2601.13333#page=3), a circuit gives a lower bound $t$ on trace distance $T=\tfrac12\lVert\rho-\sigma\rVert_1$. The resulting upper bound satisfies
 
-$$
-\sqrt{1-t^2}\ \ge\ \sqrt{1-T^2}\ \ge\ F.
-$$
+$\sqrt{1-t^2}\ge \sqrt{1-T^2}\ge F.$
 
 Dense diagonalization gives $T=0.750079190$. This gives $0.661348024$ for the middle expression, the tightest possible result from that inequality for this pair. The [archived direct fit](../../benchmarks/lee_moon/Ising_Z_matched.csv) gives $0.612378341$. The ratio uses the unrounded differences from $F$. It compares upper bounds on one input, with no claim about runtime.
 
@@ -43,14 +41,14 @@ Uhlmann’s theorem gives the **unsquared fidelity** of the two matrix product d
 
 $$
 F(\rho,\sigma)=\lVert\sqrt\rho\sqrt\sigma\rVert_1=\lVert M\rVert_1
-=\max_{Q^\dagger Q=I}\operatorname{Re}\operatorname{Tr}(Q^\dagger M).
+=\max_{Q^\dagger Q=I}\mathrm{Re}(\mathrm{Tr}(Q^\dagger M)).
 $$
 
-The trace norm sums singular values. The Frobenius norm satisfies $\lVert B\rVert_F^2=\operatorname{Tr}(B^\dagger B)$.
+The trace norm sums singular values. The Frobenius norm satisfies $\lVert B\rVert_F^2=\mathrm{Tr}(B^\dagger B)$.
 
 | Bound | [Original approach](https://arxiv.org/pdf/2601.13333#page=2) | New calculation |
 |---|---|---|
-| Lower | Optimize a depth-$t$ sequential circuit. | Choose one $Q$ with a moving memory. Solve its last unitary exactly. |
+| Lower | Optimize a sequential circuit of depth $t$. | Choose one $Q$ with a moving memory. Solve its last unitary exactly. |
 | Upper | Estimate trace distance and convert it to a fidelity bound. | Bound the overlap for **every** $Q$ with two independent MPOs. |
 
 **We can stop early.** Each candidate gives a bound once we evaluate it on the full inputs. Better optimization can narrow the interval. The inequalities assume exact arithmetic. Our numerical values do not enclose floating-point roundoff.
@@ -62,10 +60,7 @@ The inequalities allow complex purifications with a common environment dimension
 
 The [Python implementation](../../src/mpdo_bounds/common.py) takes two real normalized qubit matrix product states (MPS) in a shared noise basis. For Pauli eigenvalues $s_j=\pm1$ and actual error probability $p$, use
 
-$$
-h(s_j)=(\sqrt{1-p},s_j\sqrt p),\qquad
-B_{s,e}=\psi(s)\prod_j h(s_j)_{e_j}.
-$$
+$h(s_j)=(\sqrt{1-p},s_j\sqrt p),\qquad B_{s,e}=\psi(s)\prod_j h(s_j)_{e_j}.$
 
 Replace $\psi$ by $\phi$ to obtain $Y$. Each spin configuration contributes a real symmetric rank-one matrix to $M$ with a possibly signed weight $\psi(s)\phi(s)$. This symmetry simplifies the circuit optimization.
 
@@ -84,8 +79,8 @@ Replace $\psi$ by $\phi$ to obtain $Y$. Each spin configuration contributes a re
 Choose $Q=V^\dagger(I_d\otimes W)V$ with a unitary $W$ on the retained register. The return pass applies the adjoint gates in reverse order. Tracing the emitted register $d$ leaves a $2^b\times 2^b$ matrix,
 
 $$
-Z=\operatorname{Tr}_d(V M V^\dagger),\qquad
-L=\max_{W^\dagger W=I}\operatorname{Re}\operatorname{Tr}(W^\dagger Z)=\lVert Z\rVert_1\le F.
+Z=\mathrm{Tr}_d(V M V^\dagger),\qquad
+L=\max_{W^\dagger W=I}\mathrm{Re}(\mathrm{Tr}(W^\dagger Z))=\lVert Z\rVert_1\le F.
 $$
 
 For fixed $V$ we solve for $W$ exactly. In these real symmetric examples, $W$ is the matrix sign of $Z$. A backward sweep then updates the gates of $V$ using orthogonality-preserving Cayley steps.
@@ -113,7 +108,7 @@ In the standard run we grow $k$ from 4 to 6 and train with $b=8$. At $N=64$, sco
 
 ![At one site, AB contracts the physical index s. The product A dagger C contracts the auxiliary index a. The open legs of that product match Y.](figures/products.svg)
 
-Using $\langle P,S\rangle=\operatorname{Tr}(P^\dagger S)$, split the overlap for an arbitrary unitary $Q$.
+Using $\langle P,S\rangle=\mathrm{Tr}(P^\dagger S)$, split the overlap for an arbitrary unitary $Q$.
 
 $$
 \langle BQ,Y\rangle=\langle ABQ,C\rangle+\langle BQ,R\rangle.
@@ -122,7 +117,7 @@ $$
 Apply Cauchy–Schwarz twice. Since $\lVert ABQ\rVert_F=\lVert AB\rVert_F$ and $\lVert BQ\rVert_F=1$, the right-hand side below is independent of $Q$.
 
 $$
-\boxed{F\le U(A,C)=\lVert AB\rVert_F\,\lVert C\rVert_F+\lVert Y-A^\dagger C\rVert_F.}
+\boxed{F\le U(A,C)=\lVert AB\rVert_F\cdot\lVert C\rVert_F+\lVert Y-A^\dagger C\rVert_F.}
 $$
 
 We alternate local updates of $A$ and $C$ using a quadratic bound on the cost. No many-body inverse is needed.
@@ -132,9 +127,7 @@ We alternate local updates of $A$ and $C$ using a quadratic bound on the cost. N
 
 Yes, for full-rank states with unrestricted factors. For any positive definite $H$, set $A=H^{1/2}$ and $C=H^{-1/2}Y$. The residual vanishes and
 
-$$
-U=\sqrt{\operatorname{Tr}(\rho H)\operatorname{Tr}(\sigma H^{-1})}.
-$$
+$U=\sqrt{\mathrm{Tr}(\rho H)\mathrm{Tr}(\sigma H^{-1})}.$
 
 Take $H=\rho^{-1/2}(\rho^{1/2}\sigma\rho^{1/2})^{1/2}\rho^{-1/2}$. Then $H\rho H=\sigma$ and each trace equals $F$. At finite bond dimension, representing this $H$ and its inverse may be costly. The independent factors let us trade a larger residual against a smaller product.
 
@@ -157,15 +150,12 @@ Take $H=\rho^{-1/2}(\rho^{1/2}\sigma\rho^{1/2})^{1/2}\rho^{-1/2}$. Then $H\rho H
 
 1. Fit on cheaper inputs. The lower solver compresses both MPS and the cross MPO. The upper solver compresses only the first MPS during training.
 2. Visit $A_j$ and $C_j$ in turn. Bound each local objective by a quadratic that touches it at the current tensor. Apply its Gram matrix by contraction and use preconditioned conjugate gradients for a direction. Accept a step if the training objective decreases.
-3. Recontract the chosen circuit and each pair of factors on the original inputs. The upper solver needs only $\lVert AB\rVert_F^2$, $\lVert C\rVert_F^2$, $\lVert A^\dagger C\rVert_F^2$ and $\operatorname{Re}\langle Y,A^\dagger C\rangle$. It also optimizes a scalar multiplier on $C$.
+3. Recontract the chosen circuit and each pair of factors on the original inputs. The upper solver needs only $\lVert AB\rVert_F^2$, $\lVert C\rVert_F^2$, $\lVert A^\dagger C\rVert_F^2$ and $\mathrm{Re}\langle Y,A^\dagger C\rangle$. It also optimizes a scalar multiplier on $C$.
 4. Retain the largest rescored lower bound and the smallest rescored upper bound for the same target. The training scores alone cannot certify the full input.
 
 The quadratic in step 2 follows from $2ab\le a^2+b^2$. For any positive $\lambda,t$,
 
-$$
-2U(A,C)\le\lambda\lVert AB\rVert_F^2+\lambda^{-1}\lVert C\rVert_F^2
-+t^{-1}\lVert Y-A^\dagger C\rVert_F^2+t.
-$$
+$2U(A,C)\le\lambda\lVert AB\rVert_F^2+\lambda^{-1}\lVert C\rVert_F^2 +t^{-1}\lVert Y-A^\dagger C\rVert_F^2+t.$
 
 Take $\lambda=\lVert C\rVert_F/\lVert AB\rVert_F$ and $t=\lVert R\rVert_F$ at the current tensors when the norms are positive. This makes the bound tight there. Freeze these weights for one local update, then recompute them.
 
@@ -180,10 +170,7 @@ At fixed bond dimensions, register sizes and iteration counts, the cost of a swe
 
 For raw endpoints $L_0,U_0$ on the stored inputs, let $\theta$ bound the sum of their fidelity-angle errors relative to the targets. The triangle inequality for the fidelity angle gives
 
-$$
-L=\cos\big(\min\{\pi/2,\arccos L_0+\theta\}\big),\quad
-U=\cos\big(\max\{0,\arccos U_0-\theta\}\big).
-$$
+$L=\cos\left(\min(\pi/2,\arccos L_0+\theta)\right),\quad U=\cos\left(\max(0,\arccos U_0-\theta)\right).$
 
 For `Z_64` the stored-input interval is [0.27586, 0.33434]. With $\theta=0.00176231$ radians to the precision shown, it widens to [0.27416, 0.33600]. The last two stages use the same bond caps with four and then two more passes.
 
@@ -217,11 +204,7 @@ The $Z$ data allow a two-size decay exponent between **0.2938 and 0.5717**, cons
 
 The rescaled intervals overlap. To quantify the remaining uncertainty, define $\alpha_{\mathrm{eff}}=\log(F_{24}/F_{64})/\log(64/24)$. Inserting opposite endpoints gives
 
-$$
-\frac{\log(L_{24}/U_{64})}{\log(64/24)}
-\le\alpha_{\mathrm{eff}}\le
-\frac{\log(U_{24}/L_{64})}{\log(64/24)}.
-$$
+$\frac{\log(L_{24}/U_{64})}{\log(64/24)} \le\alpha_{\mathrm{eff}}\le \frac{\log(U_{24}/L_{64})}{\log(64/24)}.$
 
 This allows **[0.2938, 0.5717]**. The predicted $1/2$ is compatible with these data. Two sizes leave other exponents and finite-size drift open.
 
@@ -258,9 +241,7 @@ Our sign convention is $H=-\sum_i(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y+\Delta S_i^zS_{i
 
 For $X$ eigenvalues $x_i$, define a dual spin $s_i=x_i x_{i+1}$. A bond error is diagonal on one dual spin. The probe becomes the product of signs along a string,
 
-$$
-x_{N/4}x_{3N/4}=\prod_{j=N/4}^{3N/4-1}s_j.
-$$
+$x_{N/4}x_{3N/4}=\prod_{j=N/4}^{3N/4-1}s_j.$
 
 Every interior $x_j$ occurs twice and cancels. The [case loader](../../src/mpdo_bounds/common.py#L33-L53) multiplies the second MPS by this sign on the central half of the chain. The [Julia Rényi-2 calculation](../../../xxz_init_data.jl#L205-L242) uses a command-line strength equal to $2q$. Use periodic boundaries for both observables.
 
@@ -290,9 +271,7 @@ A second layer of independent bond flips with probability $0.125$ takes $q=0.10$
 
 **Weighted upper bound.** Here $Y=OB$ and $M=B^\dagger Y$ is Hermitian. Subtracting $B^\dagger K B$ with $K^\dagger=-K$ leaves its Hermitian part unchanged. For $H>0$, trace-norm convexity and Cauchy–Schwarz give
 
-$$
-F\le\lVert H^{1/2}B\rVert_F\,\lVert H^{-1/2}(Y-KB)\rVert_F.
-$$
+$F\le\lVert H^{1/2}B\rVert_F\cdot\lVert H^{-1/2}(Y-KB)\rVert_F.$
 
 At $q=0.10$ the upper endpoint falls from about $0.342760$ to $0.327503$. The two windows are optimized afresh. The weighted result rescores a saved witness. These runs use different resources.
 
